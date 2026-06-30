@@ -1,0 +1,47 @@
+<section class="dashboard">
+  <div class="hero">
+    <h2>Budget dashboard</h2>
+    <p>Review recent transactions and the latest analytics summary.</p>
+  </div>
+
+  <div class="summary-grid" *ngIf="analytics">
+    <div class="summary-card">
+      <h3>Total spent</h3>
+      <p>{{ analytics.totalSpent | currency }}</p>
+    </div>
+    <div class="summary-card" *ngIf="analytics.spendingByCategory | keyvalue as categories">
+      <h3>Spending by category</h3>
+      <ul>
+        <li *ngFor="let item of categories">
+          {{ item.key }}: {{ item.value | currency }}
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="table-card">
+    <h3>Transactions</h3>
+    <table *ngIf="transactions.length; else emptyState">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Description</th>
+          <th>Amount</th>
+          <th>Category</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let transaction of transactions">
+          <td>{{ transaction.date }}</td>
+          <td>{{ transaction.description }}</td>
+          <td>{{ transaction.amount | currency }}</td>
+          <td>{{ transaction.category }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <ng-template #emptyState>
+      <p>No transactions yet. Upload a statement to get started.</p>
+    </ng-template>
+  </div>
+</section>

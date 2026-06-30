@@ -1,0 +1,7 @@
+com\example\myaibudget\service\StatementService.class
+com\example\myaibudget\MyAIBudgetApplication.class
+com\example\myaibudget\repository\TransactionRepository.class
+com\example\myaibudget\service\AnalyticsService.class
+com\example\myaibudget\controller\StatementController.class
+com\example\myaibudget\model\Transaction.class
+com\example\myaibudget\model\TransactionResponse.class
