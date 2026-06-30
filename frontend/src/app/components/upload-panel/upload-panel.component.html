@@ -1,0 +1,17 @@
+<section class="upload-card">
+  <h2>Upload statement</h2>
+  <p>Select a CSV or text statement file to import transactions.</p>
+
+  <label class="file-picker" for="statement-file">Choose file</label>
+  <input id="statement-file" type="file" (change)="onFileSelected($event)" />
+
+  <div class="upload-actions">
+    <button type="button" (click)="upload()" [disabled]="isUploading">
+      {{ isUploading ? 'Uploading…' : 'Upload' }}
+    </button>
+  </div>
+
+  <p class="selected-file" *ngIf="selectedFile">
+    Selected file: {{ selectedFile.name }}
+  </p>
+</section>
